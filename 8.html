@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영어의 8품사 마스터 가이드 | 개념 정리 & Docx 다운로드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard / Noto Sans KR & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- docx.js CDN (브라우저 내 순수 .docx 생성용) -->
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- 상단 네비게이션 / 헤더 -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+                    8
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">영어의 8품사</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">8 Parts of Speech Master</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#quiz-section" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 transition">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                    실력 확인 퀴즈
+                </a>
+                <!-- 핵심 기능: .docx 다운로드 버튼 -->
+                <button id="downloadDocxBtn" onclick="exportToDocx()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-200 transition cursor-pointer">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Word(.docx) 파일로 저장</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 알림 메시지 박스 (alert 대신 사용) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 max-w-sm border border-slate-700">
+            <div id="toastIcon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p id="toastTitle" class="text-sm font-bold">다운로드 완료</p>
+                <p id="toastDesc" class="text-xs text-slate-300 mt-0.5">구글 문서(Google Docs)에서 바로 열 수 있습니다.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 히어로 & 개요 섹션 -->
+    <section class="bg-gradient-to-b from-indigo-50/80 via-white to-slate-50 pt-10 pb-8 border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold mb-4">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    영문법의 가장 중요한 기초 뼈대
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                    영어의 <span class="text-indigo-600">8품사</span>, 한눈에 이해하고<br class="hidden sm:inline"> 구글 문서(.docx)로 바로 소장하세요!
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    <strong>품사(Part of Speech)</strong>란 단어를 기능, 형태, 의미에 따라 8가지로 분류한 것입니다. 
+                    각 단어가 문장 속에서 어떤 자리(주어, 동사, 목적어, 보어, 수식어)에 들어가는지 알면 복잡한 영어 문장도 쉽게 해석하고 작문할 수 있습니다.
+                </p>
+            </div>
+
+            <!-- 한눈에 보는 요약 배너 & 구글 문서 안내 -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">문장의 뼈대를 만드는 핵심 4품사</h3>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        <span class="font-semibold text-blue-600">명사, 대명사, 동사</span>는 문장의 핵심 성분(주어·서술어·목적어·보어)을 구성하며, <span class="font-semibold text-indigo-600">형용사</span>는 명사를 설명합니다.
+                    </p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+                        <i data-lucide="link" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-sm">문장을 풍성하게 잇는 연결·수식 4품사</h3>
+                    <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                        <span class="font-semibold text-emerald-600">부사, 전치사, 접속사, 감탄사</span>는 의미를 구체화하고 단어와 문장을 논리적으로 연결해 줍니다.
+                    </p>
+                </div>
+                <div class="bg-indigo-600 text-white p-5 rounded-2xl shadow-md shadow-indigo-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Google Docs 완벽 호환</span>
+                            <i data-lucide="download-cloud" class="w-5 h-5 text-indigo-200"></i>
+                        </div>
+                        <h3 class="font-bold text-base mt-2">나만의 학습 노트 저장하기</h3>
+                        <p class="text-xs text-indigo-100 mt-1 leading-relaxed">
+                            표와 예문이 깔끔하게 정리된 <code>영어_8품사_개념정리.docx</code> 파일을 다운로드해 구글 드라이브에 올려보세요.
+                        </p>
+                    </div>
+                    <button onclick="exportToDocx()" class="mt-4 w-full py-2 px-3 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        지금 .docx 파일 다운로드
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠: 필터/검색 & 8품사 상세 카드 -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- 검색 및 품사 빠른 필터 바 -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- 빠른 품사 탭 필터 -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="categoryTabs">
+                    <button onclick="filterPOS('all')" data-filter="all" class="pos-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shrink-0 transition cursor-pointer">
+                        전체 (8)
+                    </button>
+                    <!-- JS로 나머지 8품사 탭 버튼 동적 생성 -->
+                </div>
+
+                <!-- 실시간 키워드 검색 -->
+                <div class="relative w-full md:w-64 shrink-0">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="품사명, 역할, 예시 검색..." 
+                        class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                </div>
+            </div>
+        </div>
+
+        <!-- 8품사 상세 학습 카드 그리드 -->
+        <div id="posGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- JavaScript로 8품사 상세 카드 렌더링 -->
+        </div>
+
+        <!-- 검색 결과 없음 안내 -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">일치하는 학습 내용이 없습니다</h3>
+            <p class="text-sm text-slate-500 mt-1">다른 검색어를 입력하거나 '전체' 탭을 선택해 보세요.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-indigo-50 text-indigo-600 text-xs font-bold hover:bg-indigo-100 transition cursor-pointer">
+                필터 초기화
+            </button>
+        </div>
+
+        <!-- 한눈에 비교하는 8품사 요약 테이블 -->
+        <section class="mt-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
+                <div>
+                    <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Quick Summary Table</span>
+                    <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">8품사 한눈에 비교 요약표</h3>
+                </div>
+                <p class="text-xs text-slate-500">* 아래 표의 전체 내용은 .docx 저장 시 깔끔한 문서 표로 함께 포함됩니다.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-100/80 border-b border-slate-200 text-xs font-bold text-slate-700 uppercase">
+                                <th class="py-3.5 px-4 whitespace-nowrap">품사 (한글/영문)</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">핵심 개념</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">문장 내 역할 / 형식</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">대표 단어</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- JS로 요약표 채움 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 인터랙티브 실력 확인 미니 퀴즈 섹션 -->
+        <section id="quiz-section" class="mt-14 scroll-mt-24">
+            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+                <div class="max-w-2xl mx-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold">
+                            <i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i>
+                            실전 감각 익히기
+                        </span>
+                        <span id="quizProgress" class="text-xs font-bold text-indigo-300">문제 1 / 5</span>
+                    </div>
+
+                    <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">밑줄 친 단어의 품사는 무엇일까요?</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">방금 학습한 8품사의 문장 내 역할과 위치를 떠올리며 정답을 골라보세요.</p>
+
+                    <!-- 퀴즈 카드 영역 -->
+                    <div id="quizCard" class="mt-6 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 sm:p-6">
+                        <p id="quizSentence" class="text-lg sm:text-xl font-bold text-white leading-relaxed text-center py-3">
+                            <!-- JS로 예문 삽입 -->
+                        </p>
+                        <p id="quizTranslation" class="text-xs sm:text-sm text-indigo-200 text-center mb-6">
+                            <!-- JS로 해석 삽입 -->
+                        </p>
+
+                        <!-- 선택지 4개 -->
+                        <div id="quizOptions" class="grid grid-cols-2 gap-3">
+                            <!-- JS로 버튼 생성 -->
+                        </div>
+
+                        <!-- 정답 해설 박스 -->
+                        <div id="quizFeedback" class="hidden mt-5 p-4 rounded-xl bg-slate-900/80 border border-white/10 text-sm">
+                            <p id="quizFeedbackTitle" class="font-bold mb-1"></p>
+                            <p id="quizFeedbackDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                            <button onclick="nextQuiz()" class="mt-3 w-full sm:w-auto px-5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs transition cursor-pointer">
+                                다음 문제 풀기 →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-white border-t border-slate-200 mt-16 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 영어의 8품사 마스터 가이드. 누구나 쉽게 배우는 영문법 학습 노트.</p>
+            <button onclick="exportToDocx()" class="text-indigo-600 hover:text-indigo-700 font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                영어_8품사_개념정리.docx 다시 다운로드
+            </button>
+        </div>
+    </footer>
+
+    <!-- 데이터 및 애플리케이션 로직 -->
+    <script>
+        /**
+         * 1. 영어의 8품사 핵심 학습 데이터 구조
+         * 각 품사별로 영문명, 한글명, 색상 테마, 핵심 정의, 문장 내 역할/형식, 주요 특징, 예시 단어, 예문(영어+한국어) 포함
+         */
+        const POS_DATA = [
+            {
+                id: 'noun',
+                num: '01',
+                ko: '명사',
+                en: 'Noun (n.)',
+                badgeColor: 'bg-blue-100 text-blue-700 border-blue-200',
+                accentColor: 'text-blue-600',
+                definition: '사람, 사물, 장소, 동물, 추상적인 개념이나 감정의 이름을 나타내는 말입니다.',
+                role: '문장에서 주어(S), 목적어(O), 보어(C) 자리에 들어갑니다.',
+                features: [
+                    '셀 수 있는 명사(가산명사: a book, two apples)와 셀 수 없는 명사(불가산명사: water, love, Seoul)로 나뉩니다.',
+                    '관사(a, an, the)나 소유격(my, his), 형용사의 수식을 받을 수 있습니다.'
+                ],
+                words: ['apple (사과)', 'student (학생)', 'happiness (행복)', 'Seoul (서울)', 'music (음악)'],
+                examples: [
+                    { en: 'The student reads a book every morning.', highlight: 'student / book', ko: '그 학생은 매일 아침 책을 읽는다.' },
+                    { en: 'Happiness comes from small things.', highlight: 'Happiness / things', ko: '행복은 작은 것들에서 온다.' }
+                ]
+            },
+            {
+                id: 'pronoun',
+                num: '02',
+                ko: '대명사',
+                en: 'Pronoun (pron.)',
+                badgeColor: 'bg-cyan-100 text-cyan-700 border-cyan-200',
+                accentColor: 'text-cyan-600',
+                definition: '앞에서 언급된 명사의 반복을 피하기 위해 명사를 대신하여 가리키는 말입니다.',
+                role: '명사와 동일하게 문장에서 주어(S), 목적어(O), 보어(C) 역할을 합니다.',
+                features: [
+                    '인칭대명사(I, you, he, she, it, they), 지시대명사(this, that), 부정대명사(some, one) 등이 있습니다.',
+                    '문장 내 위치(주격·소유격·목적격)에 따라 형태가 변합니다. (예: he → his → him)'
+                ],
+                words: ['I (나)', 'she (그녀)', 'they (그들)', 'this (이것)', 'it (그것)'],
+                examples: [
+                    { en: 'Tom is kind. Everyone likes him.', highlight: 'Everyone / him', ko: '톰은 친절하다. 모두가 그를 좋아한다.' },
+                    { en: 'This is my favorite song.', highlight: 'This', ko: '이것은 내가 가장 좋아하는 노래이다.' }
+                ]
+            },
+            {
+                id: 'verb',
+                num: '03',
+                ko: '동사',
+                en: 'Verb (v.)',
+                badgeColor: 'bg-rose-100 text-rose-700 border-rose-200',
+                accentColor: 'text-rose-600',
+                definition: '주어의 동작(움직임)이나 상태(~이다, ~하다)를 서술하는 문장의 핵심 말입니다.',
+                role: '문장의 서술어(V) 자리에 오며, 문장의 1형식~5형식 구조를 결정합니다.',
+                features: [
+                    '종류에 따라 be동사(am, are, is), 조동사(can, will, must), 일반동사(run, eat, study)로 구분됩니다.',
+                    '주어의 인칭·수와 시제(현재·과거·미래)에 따라 동사의 형태가 바뀝니다.'
+                ],
+                words: ['run (달리다)', 'study (공부하다)', 'is (~이다)', 'have (가지다)', 'can (~할 수 있다)'],
+                examples: [
+                    { en: 'She studies English very hard.', highlight: 'studies', ko: '그녀는 영어를 매우 열심히 공부한다.' },
+                    { en: 'We are ready for the trip.', highlight: 'are', ko: '우리는 여행을 떠날 준비가 되어 있다.' }
+                ]
+            },
+            {
+                id: 'adjective',
+                num: '04',
+                ko: '형용사',
+                en: 'Adjective (adj.)',
+                badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
+                accentColor: 'text-amber-600',
+                definition: '명사나 대명사의 성질, 상태, 모양, 수량 등을 꾸며주거나 보충 설명하는 말입니다.',
+                role: '명사 앞뒤에서 명사를 수식하거나, 주격/목적격 보어(C) 자리에 쓰입니다.',
+                features: [
+                    '우리말로 해석할 때 주로 ‘~한, ~인, ~ㄴ’ 받침으로 끝납니다. (예: happy 행복한, tall 키가 큰)',
+                    '-thing, -body, -one으로 끝나는 대명사는 형용사가 뒤에서 꾸며줍니다. (예: something cold)'
+                ],
+                words: ['happy (행복한)', 'beautiful (아름다운)', 'smart (똑똑한)', 'cold (차가운)', 'many (많은)'],
+                examples: [
+                    { en: 'She has a beautiful smile.', highlight: 'beautiful', ko: '그녀는 아름다운 미소를 가지고 있다.' },
+                    { en: 'The weather is very warm today.', highlight: 'warm', ko: '오늘 날씨가 매우 따뜻하다.' }
+                ]
+            },
+            {
+                id: 'adverb',
+                num: '05',
+                ko: '부사',
+                en: 'Adverb (adv.)',
+                badgeColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                accentColor: 'text-emerald-600',
+                definition: '동사, 형용사, 다른 부사, 또는 문장 전체를 꾸며 의미를 더욱 구체적으로 만드는 말입니다.',
+                role: '수식어(M) 역할을 하며, 문장의 필수 성분이 아니므로 생략해도 문법적 문장은 성립합니다.',
+                features: [
+                    '시간(now, yesterday), 장소(here, there), 빈도(always, often), 정도(very, fast)를 나타냅니다.',
+                    '대부분 [형용사 + -ly] 형태로 만들어집니다. (예: quick → quickly 빠르게)'
+                ],
+                words: ['quickly (빠르게)', 'very (매우)', 'always (항상)', 'here (여기에)', 'well (잘)'],
+                examples: [
+                    { en: 'He runs very fast.', highlight: 'very / fast', ko: '그는 매우 빠르게 달린다.' },
+                    { en: 'Luckily, we caught the last train.', highlight: 'Luckily', ko: '운 좋게도, 우리는 막차를 탔다.' }
+                ]
+            },
+            {
+                id: 'preposition',
+                num: '06',
+                ko: '전치사',
+                en: 'Preposition (prep.)',
+                badgeColor: 'bg-purple-100 text-purple-700 border-purple-200',
+                accentColor: 'text-purple-600',
+                definition: '명사나 대명사 앞에 놓여 시간, 장소, 방향, 수단 등의 관계를 나타내주는 말입니다.',
+                role: '반드시 뒤에 명사(전치사의 목적어)와 결합하여 [전치사 + 명사] 구 형태로 형용사나 부사 역할을 합니다.',
+                features: [
+                    '전치사 단독으로는 쓰일 수 없으며, 뒤에 동사가 올 때는 반드시 동명사(-ing) 형태로 씁니다.',
+                    '작은 단어이지만 뉘앙스와 관용 표현을 결정하는 중요한 역할을 합니다.'
+                ],
+                words: ['in (~안에)', 'on (~위에)', 'at (~에)', 'for (~을 위해)', 'with (~와 함께)'],
+                examples: [
+                    { en: 'The cat is sleeping under the table.', highlight: 'under', ko: '고양이가 탁자 아래에서 자고 있다.' },
+                    { en: 'We will meet at 3 o’clock.', highlight: 'at', ko: '우리는 3시에 만날 것이다.' }
+                ]
+            },
+            {
+                id: 'conjunction',
+                num: '07',
+                ko: '접속사',
+                en: 'Conjunction (conj.)',
+                badgeColor: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+                accentColor: 'text-indigo-600',
+                definition: '단어와 단어, 구와 구, 절(주어+동사)과 절을 대등하거나 종속적으로 이어주는 말입니다.',
+                role: '문장과 문장을 논리적으로 연결하는 다리 역할을 합니다.',
+                features: [
+                    '등위접속사(and, but, or, so)는 문법적으로 대등한 요소를 연결합니다.',
+                    '종속접속사(because, when, if, that)는 주절에 종속절(부사절·명사절)을 연결합니다.'
+                ],
+                words: ['and (그리고)', 'but (하지만)', 'because (~때문에)', 'when (~할 때)', 'if (만약 ~라면)'],
+                examples: [
+                    { en: 'I stayed home because it rained.', highlight: 'because', ko: '비가 왔기 때문에 나는 집에 머물렀다.' },
+                    { en: 'Do you want coffee or tea?', highlight: 'or', ko: '커피와 차 중에 무엇을 원하세요?' }
+                ]
+            },
+            {
+                id: 'interjection',
+                num: '08',
+                ko: '감탄사',
+                en: 'Interjection (interj.)',
+                badgeColor: 'bg-orange-100 text-orange-700 border-orange-200',
+                accentColor: 'text-orange-600',
+                definition: '기쁨, 놀람, 슬픔, 감탄, 부름 등 말하는 이의 순간적인 감정을 짧게 표현하는 말입니다.',
+                role: '다른 문장 성분과 문법적 관계를 맺지 않고 독립적으로 쓰입니다.',
+                features: [
+                    '주로 문장의 맨 앞에 위치하며, 뒤에 느낌표(!)나 쉼표(,)를 함께 쓰는 경우가 많습니다.',
+                    '구어체(일상 대화)에서 감정을 생생하게 전달할 때 자주 사용됩니다.'
+                ],
+                words: ['Wow! (와!)', 'Oh! (오!)', 'Oops! (이런!)', 'Ouch! (아야!)', 'Hurray! (만세!)'],
+                examples: [
+                    { en: 'Wow! That view is amazing.', highlight: 'Wow!', ko: '와! 저 경치 정말 멋지다.' },
+                    { en: 'Oops! I dropped my phone.', highlight: 'Oops!', ko: '이런! 내가 휴대폰을 떨어뜨렸어.' }
+                ]
+            }
+        ];
+
+        /**
+         * 2. 미니 퀴즈 데이터
+         */
+        const QUIZ_DATA = [
+            {
+                sentence: 'She runs <span class="underline decoration-amber-400 decoration-2 underline-offset-4 text-amber-300">quickly</span> to catch the bus.',
+                translation: '그녀는 버스를 잡기 위해 빠르게 달린다.',
+                answer: '부사',
+                options: ['형용사', '부사', '전치사', '명사'],
+                explanation: 'quickly(빠르게)는 동사 runs(달린다)를 수식하여 달리는 방식을 구체적으로 설명하므로 [부사]입니다.'
+            },
+            {
+                sentence: 'The book is <span class="underline decoration-amber-400 decoration-2 underline-offset-4 text-amber-300">on</span> the wooden desk.',
+                translation: '그 책은 나무 책상 위에 있다.',
+                answer: '전치사',
+                options: ['접속사', '부사', '전치사', '대명사'],
+                explanation: 'on(~위에)은 명사구(the wooden desk) 앞에 위치하여 장소/위치 관계를 나타내므로 [전치사]입니다.'
+            },
+            {
+                sentence: 'He bought a <span class="underline decoration-amber-400 decoration-2 underline-offset-4 text-amber-300">delicious</span> cake for his mom.',
+                translation: '그는 어머니를 위해 맛있는 케이크를 샀다.',
+                answer: '형용사',
+                options: ['형용사', '동사', '부사', '감탄사'],
+                explanation: 'delicious(맛있는)는 뒤에 오는 명사 cake의 성질·상태를 꾸며주므로 [형용사]입니다.'
+            },
+            {
+                sentence: 'I was tired, <span class="underline decoration-amber-400 decoration-2 underline-offset-4 text-amber-300">but</span> I finished my homework.',
+                translation: '나는 피곤했지만, 숙제를 끝마쳤다.',
+                answer: '접속사',
+                options: ['전치사', '대명사', '접속사', '부사'],
+                explanation: 'but(하지만)은 앞의 절(I was tired)과 뒤의 절(I finished my homework)을 대등하게 이어주는 등위[접속사]입니다.'
+            },
+            {
+                sentence: 'Sarah loves music, and <span class="underline decoration-amber-400 decoration-2 underline-offset-4 text-amber-300">she</span> plays the piano well.',
+                translation: '사라는 음악을 사랑하고, 그녀는 피아노를 잘 친다.',
+                answer: '대명사',
+                options: ['명사', '대명사', '형용사', '접속사'],
+                explanation: 'she(그녀는)는 앞에 나온 고유명사 Sarah의 반복을 피하기 위해 대신 가리키는 인칭[대명사]입니다.'
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentQuizIdx = 0;
+        let quizAnswered = false;
+
+        /**
+         * 3. UI 초기화 및 렌더링 함수
+         */
+        function initApp() {
+            renderCategoryTabs();
+            renderCards();
+            renderSummaryTable();
+            renderQuiz();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // 상단 필터 탭 버튼 생성
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            POS_DATA.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.filter = item.id;
+                btn.onclick = () => filterPOS(item.id);
+                btn.className = 'pos-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 shrink-0 transition cursor-pointer';
+                btn.textContent = item.ko;
+                container.appendChild(btn);
+            });
+        }
+
+        // 품사 필터 변경
+        function filterPOS(filterId) {
+            currentFilter = filterId;
+            document.querySelectorAll('.pos-tab').forEach(btn => {
+                if (btn.dataset.filter === filterId) {
+                    btn.className = 'pos-tab active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shrink-0 transition cursor-pointer shadow-sm';
+                } else {
+                    btn.className = 'pos-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 shrink-0 transition cursor-pointer';
+                }
+            });
+            renderCards();
+        }
+
+        // 검색어 처리
+        function handleSearch(query) {
+            currentSearch = query.trim().toLowerCase();
+            renderCards();
+        }
+
+        function resetFilters() {
+            currentSearch = '';
+            document.getElementById('searchInput').value = '';
+            filterPOS('all');
+        }
+
+        // 8품사 상세 학습 카드 렌더링
+        function renderCards() {
+            const grid = document.getElementById('posGrid');
+            const emptyState = document.getElementById('emptyState');
+            grid.innerHTML = '';
+
+            const filtered = POS_DATA.filter(item => {
+                const matchesTab = currentFilter === 'all' || item.id === currentFilter;
+                if (!matchesTab) return false;
+
+                if (!currentSearch) return true;
+                const searchableText = [
+                    item.ko,
+                    item.en,
+                    item.definition,
+                    item.role,
+                    ...item.features,
+                    ...item.words,
+                    ...item.examples.map(e => e.en + ' ' + e.ko)
+                ].join(' ').toLowerCase();
+
+                return searchableText.includes(currentSearch);
+            });
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col justify-between';
+
+                const wordsHtml = item.words.map(w => 
+                    `<span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${w}</span>`
+                ).join('');
+
+                const featuresHtml = item.features.map(f => 
+                    `<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
+                        <span>${f}</span>
+                    </li>`
+                ).join('');
+
+                const examplesHtml = item.examples.map(ex => 
+                    `<div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="text-sm font-bold text-slate-800">${ex.en}</p>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-slate-200 ${item.accentColor} shrink-0">${ex.highlight}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">${ex.ko}</p>
+                    </div>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <!-- 카드 상단 헤더 -->
+                        <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg border ${item.badgeColor}">${item.num}</span>
+                                <div>
+                                    <h3 class="text-xl font-extrabold text-slate-900 flex items-baseline gap-2">
+                                        ${item.ko}
+                                        <span class="text-sm font-semibold text-slate-400">${item.en}</span>
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 핵심 정의 -->
+                        <div class="mt-4">
+                            <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+                                ${item.definition}
+                            </p>
+                        </div>
+
+                        <!-- 문장 내 역할 및 형식 -->
+                        <div class="mt-4 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-700 mb-1">
+                                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                                문장 내 역할 및 위치
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 font-medium">${item.role}</p>
+                        </div>
+
+                        <!-- 주요 특징 -->
+                        <div class="mt-4">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">주요 문법 특징</h4>
+                            <ul class="space-y-1.5">
+                                ${featuresHtml}
+                            </ul>
+                        </div>
+
+                        <!-- 대표 예시 단어 -->
+                        <div class="mt-4">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">대표 예시 단어</h4>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${wordsHtml}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 실제 예문 -->
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">실전 예문</h4>
+                        <div class="space-y-2">
+                            ${examplesHtml}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // 하단 요약 비교표 렌더링
+        function renderSummaryTable() {
+            const tbody = document.getElementById('summaryTableBody');
+            tbody.innerHTML = POS_DATA.map(item => `
+                <tr class="hover:bg-slate-50/80 transition">
+                    <td class="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">
+                        <span class="inline-block w-6 text-xs text-slate-400">${item.num}</span>
+                        ${item.ko} <span class="text-xs font-normal text-slate-500">${item.en}</span>
+                    </td>
+                    <td class="py-3.5 px-4 text-slate-700 min-w-[220px]">${item.definition}</td>
+                    <td class="py-3.5 px-4 text-indigo-700 font-medium min-w-[200px]">${item.role}</td>
+                    <td class="py-3.5 px-4 text-slate-600 text-xs min-w-[180px]">${item.words.slice(0, 3).join(', ')}</td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * 4. 미니 퀴즈 로직
+         */
+        function renderQuiz() {
+            const q = QUIZ_DATA[currentQuizIdx];
+            quizAnswered = false;
+            document.getElementById('quizProgress').textContent = `문제 ${currentQuizIdx + 1} / ${QUIZ_DATA.length}`;
+            document.getElementById('quizSentence').innerHTML = `"${q.sentence}"`;
+            document.getElementById('quizTranslation').textContent = q.translation;
+            document.getElementById('quizFeedback').classList.add('hidden');
+
+            const optionsEl = document.getElementById('quizOptions');
+            optionsEl.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = opt;
+                btn.onclick = () => checkQuizAnswer(opt, btn);
+                btn.className = 'quiz-opt-btn py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-bold text-white transition cursor-pointer';
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selected, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const q = QUIZ_DATA[currentQuizIdx];
+            const isCorrect = selected === q.answer;
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.textContent === q.answer) {
+                    b.className = 'quiz-opt-btn py-3 px-4 rounded-xl bg-emerald-500 text-white border border-emerald-400 text-sm font-extrabold shadow-lg';
+                } else if (b === btnEl && !isCorrect) {
+                    b.className = 'quiz-opt-btn py-3 px-4 rounded-xl bg-rose-500/80 text-white border border-rose-400 text-sm font-bold';
+                } else {
+                    b.className = 'quiz-opt-btn py-3 px-4 rounded-xl bg-white/5 text-slate-400 border border-white/10 text-sm font-medium opacity-60';
+                }
+            });
+
+            const feedbackBox = document.getElementById('quizFeedback');
+            const feedbackTitle = document.getElementById('quizFeedbackTitle');
+            const feedbackDesc = document.getElementById('quizFeedbackDesc');
+
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackTitle.textContent = '정답입니다! 훌륭해요 🎉';
+                feedbackTitle.className = 'font-bold mb-1 text-emerald-400';
+            } else {
+                feedbackTitle.textContent = `아쉬워요! 정답은 [${q.answer}]입니다.`;
+                feedbackTitle.className = 'font-bold mb-1 text-rose-400';
+            }
+            feedbackDesc.textContent = q.explanation;
+        }
+
+        function nextQuiz() {
+            currentQuizIdx = (currentQuizIdx + 1) % QUIZ_DATA.length;
+            renderQuiz();
+        }
+
+        /**
+         * 5. 핵심 기능: Word / Google Docs 호환 .docx 파일 생성 및 다운로드
+         * 1순위: docx.js 라이브러리를 활용한 순수 OOXML(.docx) 바이너리 생성
+         * 2순위(폴백): CDN 차단/오프라인 환경을 대비한 Word/Google Docs 호환 HTML 기반 .docx Blob 생성
+         */
+        async function exportToDocx() {
+            const btn = document.getElementById('downloadDocxBtn');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-pulse">문서 생성 중...</span>`;
+
+            const fileName = '영어_8품사_개념정리.docx';
+
+            try {
+                // docx 라이브러리 로드 확인
+                if (window.docx && window.docx.Document && window.docx.Packer) {
+                    await generateNativeDocx(fileName);
+                } else {
+                    // CDN 로드 실패 시 즉시 폴백 실행
+                    generateFallbackDocx(fileName);
+                }
+                showToast(
+                    '영어_8품사_개념정리.docx 저장 완료!',
+                    '구글 드라이브에 업로드하면 Google 문서로 바로 편집할 수 있습니다.'
+                );
+            } catch (error) {
+                console.error('DOCX generation error, falling back:', error);
+                generateFallbackDocx(fileName);
+                showToast(
+                    '영어_8품사_개념정리.docx 저장 완료!',
+                    '문서 파일이 성공적으로 다운로드되었습니다.'
+                );
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        // 1순위: docx.js 기반 정식 OOXML .docx 파일 생성
+        async function generateNativeDocx(fileName) {
+            const {
+                Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+                WidthType, AlignmentType, BorderStyle, ShadingType, HeadingLevel
+            } = window.docx;
+
+            const todayStr = new Date().toLocaleDateString('ko-KR', {
+                year: 'numeric', month: 'long', day: 'numeric'
+            });
+
+            // 표 테두리 공통 스타일
+            const tableBorders = {
+                top: { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' },
+                bottom: { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' },
+                left: { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' },
+                right: { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' },
+                insideHorizontal: { style: BorderStyle.SINGLE, size: 4, color: 'E2E8F0' },
+                insideVertical: { style: BorderStyle.SINGLE, size: 4, color: 'E2E8F0' },
+            };
+
+            // 1) 한눈에 보는 요약표 생성
+            const summaryHeaderRow = new TableRow({
+                tableHeader: true,
+                children: ['품사', '핵심 정의', '문장 내 역할 / 형식', '대표 단어'].map((headerText, idx) => {
+                    const widths = [18, 34, 28, 20];
+                    return new TableCell({
+                        width: { size: widths[idx], type: WidthType.PERCENTAGE },
+                        shading: { fill: 'EEF2FF', type: ShadingType.CLEAR, color: 'auto' },
+                        margins: { top: 100, bottom: 100, left: 120, right: 120 },
+                        children: [
+                            new Paragraph({
+                                children: [new TextRun({ text: headerText, bold: true, size: 20, color: '312E81', font: 'Malgun Gothic' })]
+                            })
+                        ]
+                    });
+                })
+            });
+
+            const summaryDataRows = POS_DATA.map(item => new TableRow({
+                children: [
+                    `${item.num}. ${item.ko}\n(${item.en})`,
+                    item.definition,
+                    item.role,
+                    item.words.slice(0, 3).join(', ')
+                ].map((cellText, idx) => {
+                    const widths = [18, 34, 28, 20];
+                    return new TableCell({
+                        width: { size: widths[idx], type: WidthType.PERCENTAGE },
+                        margins: { top: 80, bottom: 80, left: 120, right: 120 },
+                        children: [
+                            new Paragraph({
+                                children: [
+                                    new TextRun({
+                                        text: cellText,
+                                        bold: idx === 0,
+                                        size: 19,
+                                        color: idx === 0 ? '1E293B' : '334155',
+                                        font: 'Malgun Gothic'
+                                    })
+                                ]
+                            })
+                        ]
+                    });
+                })
+            }));
+
+            const summaryTable = new Table({
+                width: { size: 100, type: WidthType.PERCENTAGE },
+                borders: tableBorders,
+                rows: [summaryHeaderRow, ...summaryDataRows]
+            });
+
+            // 2) 각 품사별 상세 학습 섹션 생성
+            const detailParagraphs = [];
+            POS_DATA.forEach(item => {
+                // 품사 소제목
+                detailParagraphs.push(
+                    new Paragraph({
+                        spacing: { before: 320, after: 120 },
+                        border: {
+                            bottom: { style: BorderStyle.SINGLE, size: 6, color: '6366F1' }
+                        },
+                        children: [
+                            new TextRun({
+                                text: `${item.num}. ${item.ko} — ${item.en}`,
+                                bold: true,
+                                size: 26,
+                                color: '3730A3',
+                                font: 'Malgun Gothic'
+                            })
+                        ]
+                    })
+                );
+
+                // 핵심 개념
+                detailParagraphs.push(
+                    new Paragraph({
+                        spacing: { after: 80 },
+                        children: [
+                            new TextRun({ text: '• 핵심 개념: ', bold: true, size: 21, color: '0F172A', font: 'Malgun Gothic' }),
+                            new TextRun({ text: item.definition, size: 21, color: '334155', font: 'Malgun Gothic' })
+                        ]
+                    })
+                );
+
+                // 문장 내 역할 및 형식
+                detailParagraphs.push(
+                    new Paragraph({
+                        spacing: { after: 80 },
+                        children: [
+                            new TextRun({ text: '• 문장 내 역할 및 형식: ', bold: true, size: 21, color: '1D4ED8', font: 'Malgun Gothic' }),
+                            new TextRun({ text: item.role, size: 21, color: '1E3A8A', font: 'Malgun Gothic' })
+                        ]
+                    })
+                );
+
+                // 주요 문법 특징
+                item.features.forEach(feat => {
+                    detailParagraphs.push(
+                        new Paragraph({
+                            spacing: { after: 60 },
+                            indent: { left: 240 },
+                            children: [
+                                new TextRun({ text: `- ${feat}`, size: 20, color: '475569', font: 'Malgun Gothic' })
+                            ]
+                        })
+                    );
+                });
+
+                // 대표 예시 단어
+                detailParagraphs.push(
+                    new Paragraph({
+                        spacing: { before: 60, after: 80 },
+                        children: [
+                            new TextRun({ text: '• 대표 예시 단어: ', bold: true, size: 21, color: '0F172A', font: 'Malgun Gothic' }),
+                            new TextRun({ text: item.words.join(', '), size: 21, color: '334155', font: 'Malgun Gothic' })
+                        ]
+                    })
+                );
+
+                // 실전 예문
+                detailParagraphs.push(
+                    new Paragraph({
+                        spacing: { after: 60 },
+                        children: [
+                            new TextRun({ text: '• 실전 예문:', bold: true, size: 21, color: '0F172A', font: 'Malgun Gothic' })
+                        ]
+                    })
+                );
+
+                item.examples.forEach((ex, i) => {
+                    detailParagraphs.push(
+                        new Paragraph({
+                            spacing: { after: 60 },
+                            indent: { left: 240 },
+                            children: [
+                                new TextRun({ text: `${i + 1}) ${ex.en} `, bold: true, size: 20, color: '1E293B', font: 'Malgun Gothic' }),
+                                new TextRun({ text: `[핵심: ${ex.highlight}]\n`, bold: true, size: 19, color: '4F46E5', font: 'Malgun Gothic' }),
+                                new TextRun({ text: `    해석: ${ex.ko}`, size: 20, color: '64748B', font: 'Malgun Gothic' })
+                            ]
+                        })
+                    );
+                });
+            });
+
+            // 최종 문서 조립
+            const doc = new Document({
+                creator: '영어의 8품사 마스터 가이드',
+                title: '영어의 8품사(8 Parts of Speech) 핵심 개념 및 형식 정리',
+                description: '구글 문서(Google Docs) 및 MS Word 호환 영문법 학습 노트',
+                sections: [{
+                    properties: {},
+                    children: [
+                        new Paragraph({
+                            alignment: AlignmentType.CENTER,
+                            spacing: { after: 100 },
+                            children: [
+                                new TextRun({
+                                    text: '영어의 8품사 (8 Parts of Speech) 완벽 정리',
+                                    bold: true,
+                                    size: 36,
+                                    color: '1E1B4B',
+                                    font: 'Malgun Gothic'
+                                })
+                            ]
+                        }),
+                        new Paragraph({
+                            alignment: AlignmentType.CENTER,
+                            spacing: { after: 280 },
+                            children: [
+                                new TextRun({
+                                    text: `영문법 기초 뼈대 학습 노트 | 생성일: ${todayStr}`,
+                                    size: 20,
+                                    color: '64748B',
+                                    font: 'Malgun Gothic'
+                                })
+                            ]
+                        }),
+                        new Paragraph({
+                            spacing: { after: 120 },
+                            children: [
+                                new TextRun({
+                                    text: '1. 품사(Part of Speech)란?',
+                                    bold: true,
+                                    size: 26,
+                                    color: '312E81',
+                                    font: 'Malgun Gothic'
+                                })
+                            ]
+                        }),
+                        new Paragraph({
+                            spacing: { after: 240 },
+                            children: [
+                                new TextRun({
+                                    text: '단어를 문장 속에서의 기능, 형태, 의미에 따라 8가지(명사, 대명사, 동사, 형용사, 부사, 전치사, 접속사, 감탄사)로 분류한 것입니다. 각 품사가 문장의 어느 자리에 들어가는지 이해하면 영어 독해와 작문의 기초가 완성됩니다.',
+                                    size: 21,
+                                    color: '334155',
+                                    font: 'Malgun Gothic'
+                                })
+                            ]
+                        }),
+                        new Paragraph({
+                            spacing: { after: 140 },
+                            children: [
+                                new TextRun({
+                                    text: '2. 한눈에 보는 8품사 요약 비교표',
+                                    bold: true,
+                                    size: 26,
+                                    color: '312E81',
+                                    font: 'Malgun Gothic'
+                                })
+                            ]
+                        }),
+                        summaryTable,
+                        new Paragraph({
+                            spacing: { before: 320, after: 80 },
+                            children: [
+                                new TextRun({
+                                    text: '3. 품사별 상세 개념, 문장 형식 및 예문',
+                                    bold: true,
+                                    size: 26,
+                                    color: '312E81',
+                                    font: 'Malgun Gothic'
+                                })
+                            ]
+                        }),
+                        ...detailParagraphs
+                    ]
+                }]
+            });
+
+            const blob = await Packer.toBlob(doc);
+            triggerBrowserDownload(blob, fileName);
+        }
+
+        // 2순위(폴백): CDN 로드 실패 시 Word 및 Google Docs에서 완벽히 열리는 HTML-DOCX 호환 Blob 생성
+        function generateFallbackDocx(fileName) {
+            const tableRowsHtml = POS_DATA.map(item => `
+                <tr>
+                    <td style="border:1px solid #cbd5e1; padding:8px; font-weight:bold;">${item.num}. ${item.ko}<br><span style="font-weight:normal; color:#64748b;">${item.en}</span></td>
+                    <td style="border:1px solid #cbd5e1; padding:8px;">${item.definition}</td>
+                    <td style="border:1px solid #cbd5e1; padding:8px; color:#1d4ed8;">${item.role}</td>
+                    <td style="border:1px solid #cbd5e1; padding:8px;">${item.words.slice(0, 3).join(', ')}</td>
+                </tr>
+            `).join('');
+
+            const detailsHtml = POS_DATA.map(item => `
+                <h3 style="color:#3730a3; border-bottom:1px solid #6366f1; padding-bottom:4px; margin-top:24px;">
+                    ${item.num}. ${item.ko} (${item.en})
+                </h3>
+                <p><strong>• 핵심 개념:</strong> ${item.definition}</p>
+                <p style="color:#1e3a8a;"><strong>• 문장 내 역할 및 형식:</strong> ${item.role}</p>
+                <ul>
+                    ${item.features.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+                <p><strong>• 대표 예시 단어:</strong> ${item.words.join(', ')}</p>
+                <p><strong>• 실전 예문:</strong></p>
+                <ul>
+                    ${item.examples.map(ex => `<li><strong>${ex.en}</strong> (핵심: ${ex.highlight})<br><span style="color:#475569;">해석: ${ex.ko}</span></li>`).join('')}
+                </ul>
+            `).join('');
+
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>영어의 8품사 개념정리</title></head>
+                <body style="font-family:'Malgun Gothic', sans-serif; line-height:1.6; color:#1e293b;">
+                    <h1 style="text-align:center; color:#1e1b4b;">영어의 8품사 (8 Parts of Speech) 완벽 정리</h1>
+                    <p style="text-align:center; color:#64748b;">영문법 기초 뼈대 학습 노트</p>
+                    <h2 style="color:#312e81;">1. 한눈에 보는 8품사 요약 비교표</h2>
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:24px; font-size:10.5pt;">
+                        <thead>
+                            <tr style="background-color:#eef2ff;">
+                                <th style="border:1px solid #cbd5e1; padding:8px;">품사</th>
+                                <th style="border:1px solid #cbd5e1; padding:8px;">핵심 정의</th>
+                                <th style="border:1px solid #cbd5e1; padding:8px;">문장 내 역할 / 형식</th>
+                                <th style="border:1px solid #cbd5e1; padding:8px;">대표 단어</th>
+                            </tr>
+                        </thead>
+                        <tbody>${tableRowsHtml}</tbody>
+                    </table>
+                    <h2 style="color:#312e81;">2. 품사별 상세 개념 및 예문</h2>
+                    ${detailsHtml}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', htmlContent], {
+                type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            });
+            triggerBrowserDownload(blob, fileName);
+        }
+
+        // 브라우저 다운로드 트리거 유틸리티
+        function triggerBrowserDownload(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // 토스트 알림창 표시
+        let toastTimer = null;
+        function showToast(title, desc) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastDesc').textContent = desc;
+
+            box.classList.remove('translate-y-24', 'opacity-0');
+            box.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('translate-y-0', 'opacity-100');
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+
+        // 페이지 로드 시 앱 실행
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
